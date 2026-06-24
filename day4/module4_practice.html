@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 4 Practice — DOM & Events</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: #0d0d14;
+            color: #d4d4e8;
+            padding: 32px;
+        }
+
+        h1 { color: #f7df1e; margin-bottom: 4px; }
+        .subtitle { color: #555; font-size: 13px; margin-bottom: 32px; }
+
+        /* ── Demo Card ─────────────────────────── */
+        .demo {
+            background: #13131f;
+            border: 1px solid #252540;
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 24px;
+        }
+        .demo h2 {
+            color: #a78bfa;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 16px;
+        }
+
+        /* ── Controls ──────────────────────────── */
+        .row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+
+        button {
+            padding: 8px 16px;
+            border: 1px solid #a78bfa;
+            border-radius: 6px;
+            background: rgba(167,139,250,0.1);
+            color: #a78bfa;
+            cursor: pointer;
+            font-size: 13px;
+            transition: all 0.15s;
+        }
+        button:hover { background: rgba(167,139,250,0.2); }
+
+        input[type="text"] {
+            padding: 8px 14px;
+            background: #1a1a2e;
+            border: 1px solid #252540;
+            border-radius: 6px;
+            color: #d4d4e8;
+            font-size: 14px;
+            outline: none;
+            flex: 1;
+        }
+        input[type="text"]:focus { border-color: #a78bfa; }
+
+        /* ── Output Box ───────────────────────── */
+        #output-box {
+            background: #0a0a12;
+            border: 1px solid #252540;
+            border-radius: 8px;
+            padding: 16px;
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+            color: #86efac;
+            min-height: 60px;
+        }
+
+        /* ── Box demo ─────────────────────────── */
+        #style-box {
+            width: 100px;
+            height: 100px;
+            background: #a78bfa;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #0d0d14;
+            font-weight: 700;
+            transition: all 0.3s;
+            margin-bottom: 12px;
+        }
+        #style-box.big   { width: 160px; height: 160px; font-size: 20px; }
+        #style-box.red   { background: #f87171; }
+        #style-box.green { background: #34d399; }
+        #style-box.round { border-radius: 50%; }
+
+        /* ── Dynamic list ─────────────────────── */
+        #dyn-list { list-style: none; margin-top: 10px; }
+        #dyn-list li {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 14px;
+            background: #1a1a2e;
+            border: 1px solid #252540;
+            border-radius: 6px;
+            margin-bottom: 6px;
+            font-size: 14px;
+            animation: slideIn 0.2s ease;
+        }
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(-6px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+        #dyn-list li .del {
+            background: none;
+            border: none;
+            color: #f87171;
+            cursor: pointer;
+            font-size: 16px;
+            padding: 0;
+        }
+
+        /* ── Key tracker ─────────────────────── */
+        #key-display {
+            font-size: 36px;
+            font-weight: 700;
+            text-align: center;
+            color: #f7df1e;
+            padding: 20px;
+            background: #0a0a12;
+            border-radius: 8px;
+            letter-spacing: 4px;
+        }
+
+        /* ── Mouse tracker ───────────────────── */
+        #mouse-zone {
+            height: 120px;
+            background: #0a0a12;
+            border: 1px dashed #252540;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #555;
+            font-size: 13px;
+            cursor: crosshair;
+        }
+
+        /* ── Form demo ───────────────────────── */
+        .form-demo input {
+            margin-bottom: 10px;
+            width: 100%;
+        }
+        .char-count { font-size: 12px; color: #555; margin-top: 4px; }
+        .char-count.warn { color: #fb923c; }
+        .char-count.limit { color: #f87171; }
+    </style>
+</head>
+<body>
+
+<h1>📕 Module 4 — DOM & Events Practice</h1>
+<p class="subtitle">Day 4 · Open Console (F12) to see logs too</p>
+
+<!-- ── SECTION 1: Selecting & Modifying Content ── -->
+<div class="demo">
+    <h2>1 · Selecting & Modifying Content</h2>
+    <div id="output-box" id="content-demo">Click a button to change this text.</div>
+    <br>
+    <div class="row">
+        <button id="btn-text">Set textContent</button>
+        <button id="btn-html">Set innerHTML</button>
+        <button id="btn-read">Read content</button>
+        <button id="btn-reset">Reset</button>
+    </div>
+</div>
+
+<!-- ── SECTION 2: classList ── -->
+<div class="demo">
+    <h2>2 · classList — Toggling Styles</h2>
+    <div id="style-box">Box</div>
+    <div class="row">
+        <button onclick="document.querySelector('#style-box').classList.toggle('big')">Toggle Big</button>
+        <button onclick="document.querySelector('#style-box').classList.toggle('red')">Toggle Red</button>
+        <button onclick="document.querySelector('#style-box').classList.toggle('green')">Toggle Green</button>
+        <button onclick="document.querySelector('#style-box').classList.toggle('round')">Toggle Round</button>
+        <button onclick="document.querySelector('#style-box').className=''">Reset</button>
+    </div>
+</div>
+
+<!-- ── SECTION 3: Dynamic Elements ── -->
+<div class="demo">
+    <h2>3 · Creating & Removing Elements (Event Delegation)</h2>
+    <div class="row">
+        <input type="text" id="item-input" placeholder="Type item name..." />
+        <button id="add-item">Add</button>
+        <button id="clear-items">Clear All</button>
+    </div>
+    <ul id="dyn-list"></ul>
+</div>
+
+<!-- ── SECTION 4: Keyboard Events ── -->
+<div class="demo">
+    <h2>4 · Keyboard Events</h2>
+    <p style="color:#555; font-size:13px; margin-bottom:12px">Press any key anywhere on the page:</p>
+    <div id="key-display">— — —</div>
+</div>
+
+<!-- ── SECTION 5: Mouse Events ── -->
+<div class="demo">
+    <h2>5 · Mouse Events</h2>
+    <div id="mouse-zone">Move mouse here</div>
+</div>
+
+<!-- ── SECTION 6: Form & Input Events ── -->
+<div class="demo">
+    <h2>6 · Form & Input Events</h2>
+    <div class="form-demo">
+        <input type="text" id="live-input" placeholder="Type here (max 30 chars)..." maxlength="30" />
+        <div class="char-count" id="char-count">0 / 30</div>
+        <br>
+        <form id="demo-form">
+            <div class="row">
+                <input type="text" id="form-name" placeholder="Your name" required />
+                <button type="submit">Submit</button>
+            </div>
+        </form>
+        <div id="form-output" style="margin-top:10px; font-size:13px; color:#34d399"></div>
+    </div>
+</div>
+
+<script>
+// ══════════════════════════════════════════
+// SECTION 1: Selecting & Modifying Content
+// ══════════════════════════════════════════
+const outputBox = document.querySelector("#output-box");
+
+document.querySelector("#btn-text").addEventListener("click", () => {
+    // textContent treats everything as plain text:
+    outputBox.textContent = "Changed with textContent — <b>tags not parsed</b>";
+});
+
+document.querySelector("#btn-html").addEventListener("click", () => {
+    // innerHTML parses HTML:
+    outputBox.innerHTML = "Changed with innerHTML — <b style='color:#f7df1e'>tags ARE parsed!</b>";
+});
+
+document.querySelector("#btn-read").addEventListener("click", () => {
+    // Read the current text:
+    console.log("textContent:", outputBox.textContent);
+    console.log("innerHTML:",   outputBox.innerHTML);
+    alert(`Text: ${outputBox.textContent.slice(0, 60)}...`);
+});
+
+document.querySelector("#btn-reset").addEventListener("click", () => {
+    outputBox.textContent = "Click a button to change this text.";
+    outputBox.style.color = "";
+});
+
+
+// ══════════════════════════════════════════
+// SECTION 3: Dynamic Elements + Event Delegation
+// ══════════════════════════════════════════
+const itemInput = document.querySelector("#item-input");
+const dynList   = document.querySelector("#dyn-list");
+let itemCount   = 0;
+
+function addItem() {
+    const text = itemInput.value.trim();
+    if (!text) return;
+
+    const li = document.createElement("li");
+    li.dataset.id = ++itemCount;
+    li.innerHTML = `<span>${text}</span><button class="del" data-id="${itemCount}">✕</button>`;
+
+    dynList.append(li);
+    itemInput.value = "";
+    itemInput.focus();
+}
+
+document.querySelector("#add-item").addEventListener("click", addItem);
+
+itemInput.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") addItem();
+});
+
+// EVENT DELEGATION — one listener handles all delete buttons:
+dynList.addEventListener("click", (e) => {
+    if (e.target.classList.contains("del")) {
+        e.target.closest("li").remove();
+    }
+});
+
+document.querySelector("#clear-items").addEventListener("click", () => {
+    dynList.innerHTML = "";
+    itemCount = 0;
+});
+
+
+// ══════════════════════════════════════════
+// SECTION 4: Keyboard Events
+// ══════════════════════════════════════════
+const keyDisplay = document.querySelector("#key-display");
+
+document.addEventListener("keydown", (e) => {
+    // Don't capture if typing in an input:
+    if (e.target.tagName === "INPUT") return;
+
+    keyDisplay.textContent = e.key === " " ? "SPACE" : e.key;
+    console.log(`Key: "${e.key}" | Code: "${e.code}" | Ctrl: ${e.ctrlKey}`);
+});
+
+
+// ══════════════════════════════════════════
+// SECTION 5: Mouse Events
+// ══════════════════════════════════════════
+const mouseZone = document.querySelector("#mouse-zone");
+
+mouseZone.addEventListener("mousemove", (e) => {
+    const rect = mouseZone.getBoundingClientRect();
+    const x = Math.round(e.clientX - rect.left);
+    const y = Math.round(e.clientY - rect.top);
+    mouseZone.textContent = `X: ${x} | Y: ${y}`;
+    mouseZone.style.color = "#a78bfa";
+});
+
+mouseZone.addEventListener("mouseleave", () => {
+    mouseZone.textContent = "Move mouse here";
+    mouseZone.style.color = "#555";
+});
+
+mouseZone.addEventListener("click", (e) => {
+    console.log("Clicked at:", e.clientX, e.clientY);
+});
+
+
+// ══════════════════════════════════════════
+// SECTION 6: Form & Input Events
+// ══════════════════════════════════════════
+const liveInput  = document.querySelector("#live-input");
+const charCount  = document.querySelector("#char-count");
+const MAX        = 30;
+
+// Live character counter:
+liveInput.addEventListener("input", (e) => {
+    const len = e.target.value.length;
+    charCount.textContent = `${len} / ${MAX}`;
+    charCount.className = "char-count";
+    if (len > MAX * 0.7) charCount.classList.add("warn");
+    if (len >= MAX)      charCount.classList.add("limit");
+});
+
+// Form submission with preventDefault:
+const demoForm   = document.querySelector("#demo-form");
+const formOutput = document.querySelector("#form-output");
+
+demoForm.addEventListener("submit", (e) => {
+    e.preventDefault();   // ← stops page reload
+
+    const name = document.querySelector("#form-name").value.trim();
+    if (!name) {
+        formOutput.textContent = "⚠️ Please enter your name.";
+        formOutput.style.color = "#fb923c";
+        return;
+    }
+
+    formOutput.textContent = `✅ Welcome, ${name}! Form handled by JS.`;
+    formOutput.style.color = "#34d399";
+    document.querySelector("#form-name").value = "";
+});
+</script>
+</body>
+</html>

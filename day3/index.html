@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Day 3 — Module 3 | JS Bootcamp</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0d0d14;
+            color: #d4d4e8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+        }
+        .card {
+            text-align: center;
+            padding: 48px 52px;
+            border: 1px solid #252540;
+            border-radius: 16px;
+            background: #13131f;
+            max-width: 520px;
+            width: 90%;
+        }
+        .badge {
+            display: inline-block;
+            background: rgba(251,146,60,0.10);
+            color: #fb923c;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            padding: 4px 14px;
+            border-radius: 20px;
+            border: 1px solid rgba(251,146,60,0.22);
+            margin-bottom: 16px;
+        }
+        h1 { color: #fb923c; font-size: 26px; margin-bottom: 6px; }
+        h2 { color: #fdba74; font-size: 15px; font-weight: 500; margin-bottom: 24px; }
+        .divider { border: none; border-top: 1px solid #252540; margin: 24px 0; }
+        p { color: #8888aa; font-size: 14px; line-height: 1.7; }
+        code {
+            font-family: 'JetBrains Mono', monospace;
+            background: #1a1a2e;
+            color: #fb923c;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            border: 1px solid #252540;
+        }
+        .kbd {
+            background: #1a1a2e;
+            border: 1px solid #252540;
+            border-radius: 5px;
+            padding: 3px 10px;
+            font-size: 13px;
+            font-family: 'JetBrains Mono', monospace;
+            color: #d4d4e8;
+        }
+        .btn-group { display: flex; gap: 12px; margin-top: 28px; justify-content: center; }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 11px 22px;
+            border-radius: 9px;
+            font-size: 13px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.15s;
+        }
+        .btn-primary { background: #fb923c; color: #0d0d14; }
+        .btn-primary:hover { background: #fdba74; transform: translateY(-1px); }
+        .btn-secondary {
+            background: rgba(251,146,60,0.08);
+            color: #fb923c;
+            border: 1px solid rgba(251,146,60,0.22);
+        }
+        .btn-secondary:hover { background: rgba(251,146,60,0.15); transform: translateY(-1px); }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="badge">Day 3 of 7 · JS Bootcamp</div>
+        <h1>📙 Module 3</h1>
+        <h2>Arrays, Objects & JSON</h2>
+        <p>
+            Practice code is loaded below.<br>
+            Press <span class="kbd">F12</span> → <strong style="color:#d4d4e8">Console</strong> tab to see output.
+        </p>
+        <hr class="divider">
+        <div class="btn-group">
+            <a class="btn btn-secondary" href="module3_practice.js" target="_blank">💻 Practice File</a>
+        </div>
+    </div>
+    <script src="module3_practice.js"></script>
+</body>
+</html>
